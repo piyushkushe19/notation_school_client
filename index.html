@@ -1496,6 +1496,8 @@ button.pl__c:focus-visible{outline:2px solid var(--royal);outline-offset:-4px;z-
 .bf__nav{display:flex;flex-wrap:wrap;gap:12px}
 .bf__gnote{font-size:13px;line-height:1.5;color:var(--gold)}
 .bf__sv{font-size:12px;line-height:1.5;color:var(--mute)}
+.bf__saved{font-size:13px;line-height:1.5;padding:12px 14px;border:1px solid rgba(255,203,5,.35);background:rgba(255,203,5,.07);color:#fff}
+.bf__saved button{color:var(--gold);text-decoration:underline;text-underline-offset:3px;font:inherit;font-weight:600;margin-left:4px}
 @media (prefers-reduced-motion:reduce){.bf__step.is-on,.fld--dep:not([hidden]){animation:none}}
 .fld--loc{position:relative}
 .loc{position:absolute;left:0;right:0;top:calc(100% - 2px);z-index:30;list-style:none;max-height:260px;overflow:auto;background:#0f1a4a;border:1px solid var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.5)}
@@ -3729,6 +3731,36 @@ function captureUtm() {
 }
 const utmData = () => Object.fromEntries(['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'].map(k => [k, sessionStorage.getItem('ns_' + k) || '']).filter(([, v]) => v));
 
+/* ---- remember returning visitors ----
+   Contact details are kept in this browser only (localStorage), never sent anywhere by this code,
+   and are used to pre-fill the next form. Class-specific answers (instrument, reason, note) are not kept. */
+const SAVED_KEY = 'ns_saved_details';
+const SAVE_FIELDS = ['firstName', 'lastName', 'gender', 'location', 'age', 'ageGroup', 'guardianName', 'relation', 'phone', 'whatsapp', 'email', 'device', 'internet', 'hasInstrument'];
+function loadSaved() { try { return JSON.parse(localStorage.getItem(SAVED_KEY) || 'null'); } catch (e) { return null; } }
+function clearSaved() { try { localStorage.removeItem(SAVED_KEY); } catch (e) { } }
+function saveDetails(form) {
+  try {
+    const d = loadSaved() || {}, f = form.elements;
+    const get = n => (f[n] && !f[n].disabled && f[n].value) ? String(f[n].value).trim() : '';
+    SAVE_FIELDS.forEach(n => { const v = get(n); if (v) d[n] = v; });
+    const full = get('fullName') || get('name');
+    if (full) { const [a, ...b] = full.split(/\s+/); d.firstName = a; d.lastName = b.join(' ') || d.lastName || ''; }
+    localStorage.setItem(SAVED_KEY, JSON.stringify(d));
+  } catch (e) { /* storage blocked: nothing is remembered */ }
+}
+function prefillSaved(form) {
+  const d = loadSaved(); if (!d) return false;
+  const f = form.elements; let n = 0;
+  const set = (name, v) => {
+    const el = f[name]; if (!el || el.disabled || el.value || !v) return;
+    if (el.tagName === 'SELECT' && ![...el.options].some(o => o.value === v)) return;
+    el.value = v; n++; el.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  SAVE_FIELDS.forEach(k => set(k, d[k]));
+  const full = [d.firstName, d.lastName].filter(Boolean).join(' '); set('fullName', full); set('name', full);
+  return n > 0;
+}
+
 /* ---- multi-step forms: validate one step at a time and capture progress on the way ---- */
 function initSteps(form, kind) {
   const steps = $$('.bf__step', form), prog = $$('.bf__prog li', form), status = $('.bf__s', form);
@@ -3755,6 +3787,7 @@ function initSteps(form, kind) {
       const same = $('#c-same', form); if (same && same.checked) form.elements.phone.value = form.elements.whatsapp.value;
       const data = { ...serialize(form), ...utmData(), leadId: form.dataset.leadId, status: 'partial', stepCompleted: cur + 1, totalSteps: steps.length };
       if (!data.phone && data.whatsapp) data.phone = data.whatsapp;
+      saveDetails(form);
       submitLead(data, kind);
       api.goTo(cur + 1);
     }
@@ -3786,6 +3819,13 @@ function initForms(root) {
     };
     ['age'].forEach(n => form.elements[n] && form.elements[n].addEventListener('input', reDep)); if ($$('[data-dep]', form).length) reDep();
     const stepper = $('.bf__step', form) ? initSteps(form, kind) : null;
+    if (kind !== 'career') {
+      const note = $('.bf__saved', form);
+      if (prefillSaved(form) && note) {
+        note.hidden = false;
+        $('[data-clear-saved]', note).addEventListener('click', () => { clearSaved(); form.reset(); reDep(); if (stepper) stepper.goTo(0, false); note.hidden = true; });
+      }
+    }
     const same = $('#c-same', form); if (same) same.addEventListener('change', () => { const ph = form.elements.phone, wa = form.elements.whatsapp; ph.disabled = same.checked; if (same.checked) { ph.value = wa.value; ph.closest('.fld').classList.remove('bad'); $('.err', ph.closest('.fld')).textContent = ''; } });
     form.addEventListener('submit', async e => {
       e.preventDefault(); if (form.dataset.busy) return;
@@ -3796,6 +3836,7 @@ function initForms(root) {
         if (stepper && bad) { stepper.goTo(+bad.closest('.bf__step').dataset.step, false); bad.focus(); }
         status.textContent = 'Please correct the highlighted fields.'; status.className = status.className.replace(/\s*is-\w+/g, '') + ' is-err'; return;
       }
+      if (kind !== 'career') saveDetails(form);
       const data = { ...serialize(form), ...utmData() };
       if (form.dataset.leadId) { data.leadId = form.dataset.leadId; data.status = 'complete'; }
       if (!data.phone && data.whatsapp) data.phone = data.whatsapp;
@@ -3923,6 +3964,7 @@ function formPage(cfg) {
       <div class="book__c"><a href="tel:${CONFIG.PHONE}">${CONFIG.PHONE}</a><a href="mailto:${CONFIG.EMAIL}">${CONFIG.EMAIL}</a><span>${CONFIG.ADDRESS}</span></div>
     </div></aside>
     <form class="bf" id="${cfg.id}" novalidate data-form="lead" data-form-id="${cfg.id}" data-thanks="${cfg.thanks}" aria-label="Book a free ${inst} trial class">
+      <p class="bf__saved" role="status" hidden>Welcome back — we’ve filled in the details you saved on this device. <button type="button" data-clear-saved>Not you? Clear them</button></p>
       <ol class="bf__prog" style="--n:${steps.length}" aria-label="Form progress">${prog}</ol>
       ${body}
       <div class="bf__nav">
@@ -3931,7 +3973,7 @@ function formPage(cfg) {
         <button class="btn btn--gold btn--lg" type="submit" hidden><span class="btn__t">Book My Free Trial Class</span>${arrow}</button>
       </div>
       <p class="bf__s" role="status" aria-live="polite"></p>
-      <p class="bf__sv">Your answers are saved as you complete each step, so our team can follow up even if you don’t finish.</p>
+      <p class="bf__sv">Your answers are saved as you complete each step, so our team can follow up even if you don’t finish. Your contact details are also remembered on this device to speed up future forms.</p>
     </form>
   </div></section>`;
 }
