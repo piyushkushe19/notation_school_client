@@ -1460,17 +1460,12 @@ button.pl__c:focus-visible{outline:2px solid var(--royal);outline-offset:-4px;z-
 .tool__stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;width:100%;min-width:0;padding:0}
 .tool__glow{position:absolute;left:50%;top:50%;width:min(620px,92vw);height:min(620px,92vw);translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,203,5,.2),rgba(30,54,146,.35) 45%,transparent 70%);filter:blur(30px);pointer-events:none;animation:toolglow 7s ease-in-out infinite alternate}
 @keyframes toolglow{from{opacity:.65;scale:.94}to{opacity:1;scale:1.06}}
-.tool__frame{position:relative;width:min(360px,calc(100% - 16px));min-width:0;height:520px;background:#fff;border:1px solid rgba(255,255,255,.2);box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 8px rgba(255,255,255,.04);overflow:hidden;border-radius:6px}
-.tool__frame--metronome{background:#1d1d1d;border-radius:90px;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 8px rgba(255,255,255,.05)}
-.tool__frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1;background:transparent}
-.tool__load{position:absolute;inset:0;display:grid;place-items:center;font:600 11px/1 var(--f-b);letter-spacing:.2em;text-transform:uppercase;color:#777}
-.tool__frame--metronome .tool__load{color:#aaa}
-.tool__tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:880px;width:100%}
-.tool__tips li{padding:14px 18px 14px 20px;border:1px solid var(--line);border-left:2px solid var(--gold);background:rgba(255,255,255,.03);font-size:13.5px;line-height:1.6;color:rgba(255,255,255,.82)}
+.tool__soon{position:relative;z-index:1;width:min(460px,calc(100% - 16px));display:grid;justify-items:center;gap:14px;text-align:center;padding:clamp(40px,6vw,64px) clamp(24px,4vw,44px);background:rgba(255,255,255,.04);border:1px solid var(--line);border-top:2px solid var(--gold);box-shadow:0 40px 90px rgba(0,0,0,.45)}
+.tool__soonk{font:600 11px/1 var(--f-b);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.tool__soont{font:400 clamp(2.4rem,6vw,3.6rem)/1 var(--f-d);text-transform:uppercase}
+.tool__soon p{font-size:14px;color:var(--mute);max-width:32ch}
 .tool__cta{display:flex;justify-content:center}
 .tool__s{font-size:13.5px;color:var(--mute);line-height:1.6;max-width:52ch}
-@media (max-width:760px){.tool__tips{grid-template-columns:1fr;max-width:420px}}
-@media (max-width:400px){.tool__frame--metronome{border-radius:70px}}
 @media (prefers-reduced-motion:reduce){.tool__glow{animation:none}}
 
 /* ---------- short laptop windows: every hero fits one screen ---------- */
@@ -1488,27 +1483,24 @@ button.pl__c:focus-visible{outline:2px solid var(--royal);outline-offset:-4px;z-
 }
 @media (min-width:981px) and (max-height:560px){.phero__lead,.qf__n{display:none}}
 
-/* ---------- TRIAL PAGES CHOOSER ---------- */
-.ts{padding:clamp(48px,7vw,96px) 0;background:var(--ink);position:relative}
-.ts__head{max-width:62ch;margin-bottom:clamp(24px,3.5vw,44px)}
-.ts__head .lead{margin-top:14px;color:rgba(255,255,255,.75)}
-.ts__g{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,22px)}
-.tsc{position:relative;display:grid;grid-template-rows:auto 1fr;height:100%;background:var(--navy);border:1px solid var(--line);overflow:hidden;transition:translate .5s var(--ease),border-color .4s,box-shadow .5s}
-.tsc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
-.tsc:hover,.tsc:focus-visible{translate:0 -6px;border-color:rgba(213,164,59,.55);box-shadow:0 24px 50px rgba(0,0,0,.4)}
-.tsc:hover::after,.tsc:focus-visible::after{transform:scaleX(1)}
-.tsc__i{aspect-ratio:16/10;overflow:hidden;position:relative}
-.tsc__i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.tsc:hover .tsc__i img{transform:scale(1.06)}
-.tsc__t{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:baseline;padding:clamp(16px,1.8vw,24px)}
-.tsc__n{grid-column:2;grid-row:1;font:600 11px/1 var(--f-b);letter-spacing:.16em;color:var(--gold)}
-.tsc__t h3{grid-column:1;grid-row:1;font:400 clamp(1.25rem,1.8vw,1.6rem)/1.1 var(--f-d);letter-spacing:.02em;text-transform:uppercase}
-.tsc__t p{grid-column:1/-1;font-size:14px;color:rgba(255,255,255,.7)}
-.tsc__go{grid-column:1/-1;display:inline-flex;align-items:center;gap:8px;margin-top:10px;font:600 11px/1 var(--f-b);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-.tsc__go svg{width:14px;height:14px;transition:transform .4s var(--ease)}
-.tsc:hover .tsc__go svg{transform:translateX(4px)}
-@media (max-width:900px){.ts__g{grid-template-columns:1fr}.tsc{grid-template-columns:42% 1fr;grid-template-rows:none}.tsc__i{aspect-ratio:auto;min-height:130px}}
-@media (max-width:520px){.tsc{grid-template-columns:1fr}.tsc__i{aspect-ratio:16/9}}
+/* ---------- BOOKING FORM — multi-step ---------- */
+.bf [hidden]{display:none!important}
+.bf__prog{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:10px;list-style:none}
+.bf__prog li{display:grid;gap:8px;padding-top:12px;border-top:2px solid var(--line);font:600 11px/1 var(--f-b);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.45);transition:color .3s,border-color .3s}
+.bf__prog li b{font:400 1.35rem/1 var(--f-d);letter-spacing:.04em}
+.bf__prog li.is-on{color:var(--gold);border-color:var(--gold)}
+.bf__prog li.is-done{color:#fff;border-color:rgba(255,203,5,.55)}
+.bf__step.is-on{animation:bfIn .5s var(--ease) both}
+.fld--dep:not([hidden]){animation:bfIn .45s var(--ease) both}
+@keyframes bfIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.bf__nav{display:flex;flex-wrap:wrap;gap:12px}
+.bf__gnote{font-size:13px;line-height:1.5;color:var(--gold)}
+.bf__sv{font-size:12px;line-height:1.5;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.bf__step.is-on,.fld--dep:not([hidden]){animation:none}}
+.fld--loc{position:relative}
+.loc{position:absolute;left:0;right:0;top:calc(100% - 2px);z-index:30;list-style:none;max-height:260px;overflow:auto;background:#0f1a4a;border:1px solid var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.loc li{padding:11px 14px;font-size:14px;line-height:1.35;cursor:pointer;color:#fff}
+.loc li:hover,.loc li[aria-selected=true]{background:var(--gold);color:var(--ink)}
 
 </style>
 </head>
@@ -1927,12 +1919,11 @@ function initProgress() {
 }
 
 /* ---------- Header ---------- */
-const TRIAL_LINKS = [{ label: 'Guitar', href: '/guitar-trial' }, { label: 'Piano', href: '/piano-trial' }, { label: 'Ukulele', href: '/ukulele-trial' }];
 const NAV = [
   { label: 'Home', href: '/' },
   { label: 'Practice Tools', kids: [{ label: 'Tuner', href: '/tuner' }, { label: 'Metronome', href: '/metronome' }] },
   { label: 'About', href: '/about', kids: [{ label: 'About Notation School', href: '/about' }, { label: 'How It Works', href: '/how-we-work' }, { label: 'Careers', href: '/careers' }] },
-  { label: 'Instruments', href: '/instruments', inst: true, extra: TRIAL_LINKS, kids: INSTR_ORDER.map(s => ({ label: INSTR[s].name, href: '/instruments/' + s, img: INSTR[s].img })) },
+  { label: 'Instruments', href: '/instruments', inst: true, kids: INSTR_ORDER.map(s => ({ label: INSTR[s].name, href: '/instruments/' + s, img: INSTR[s].img })) },
   { label: 'Blog', href: '/blog' }
 ];
 function renderHeader() {
@@ -2007,7 +1998,7 @@ function setActiveNav(path) {
 /* ---------- Router ---------- */
 const REDIRECTS = {
   '/about-notation-school': '/about', '/how-do-we-work': '/how-we-work', '/instruments/keyboards': '/instruments/keys', '/instruments/ukulele': '/ukulele-trial', '/instruments/drums': '/instruments',
-  '/policies-and-procedures': '/policies', '/guitar-trial-form': '/guitar-trial', '/piano-trial-form': '/piano-trial', '/ukulele-trial-form': '/ukulele-trial', '/terms-and-conditions': '/terms', '/index.html': '/', '/careers/': '/careers'
+  '/policies-and-procedures': '/policies', '/guitar-trial-form-bing': '/ukulele-trial-form', '/terms-and-conditions': '/terms', '/index.html': '/', '/careers/': '/careers'
 };
 const ROUTES = {};
 function normPath(p) {
@@ -2022,6 +2013,9 @@ function setMeta(r, path) {
   let c = $('link[rel="canonical"]'); if (c) c.setAttribute('href', CONFIG.SITE.replace('www.', 'www.') + (path === '/' ? '' : path));
   const og = $('meta[property="og:title"]'); if (og) og.setAttribute('content', r.title);
   const ou = $('meta[property="og:url"]'); if (ou) ou.setAttribute('content', CONFIG.SITE + (path === '/' ? '' : path));
+  let rb = $('meta[name="robots"]');
+  if (r.noindex) { if (!rb) { rb = document.createElement('meta'); rb.name = 'robots'; document.head.appendChild(rb); } rb.setAttribute('content', 'noindex, nofollow'); }
+  else if (rb) rb.remove();
 }
 function teardown() {
   App.cleanups.splice(0).forEach(f => { try { f(); } catch (e) { } });
@@ -3080,16 +3074,6 @@ function howInit(root) {
    INSTRUMENTS OVERVIEW
    ========================================================================== */
 
-/* Trial-page chooser — links to the three course trial pages */
-function trialStrip(title = 'Free 1:1 <em>Trial</em> Classes', sub = 'Pick your course and book a full trial class with a Rockschool-trained teacher — free, with no payment details and no obligation.') {
-  const info = { guitar: 'Acoustic, Electric & Classical', piano: 'Popular, Classical & Keys', ukulele: 'Beginner-friendly & fun' };
-  return `<section class="ts" aria-labelledby="ts-h"><div class="wrap">
-    <div class="ts__head"><p class="eyebrow">Book a trial</p><h2 class="h-lg" id="ts-h" data-split>${title}</h2><p class="lead">${sub}</p></div>
-    <ul class="ts__g">${['guitar', 'piano', 'ukulele'].map((k, n) => { const t = TRIALS[k]; return `<li><a class="tsc" href="${t.path}" data-cursor="Open" style="--d:${n * 0.08}s">
-      <div class="tsc__i">${img(t.key, { pos: t.keyPos, alt: `${t.instrument} trial class`, ws: [480, 800], sizes: '(max-width:760px) 90vw, 30vw' })}</div>
-      <div class="tsc__t"><span class="tsc__n">${pad2(n + 1)}</span><h3>${t.instrument} Trial Class</h3><p>${info[k]}</p><span class="tsc__go">Open trial page ${arrow}</span></div></a></li>`; }).join('')}</ul>
-  </div></section>`;
-}
 function instrumentsRender() {
   const order = INSTR_ORDER;
   return `
@@ -3101,7 +3085,6 @@ function instrumentsRender() {
       <div class="igc__t"><span class="igc__n">${pad2(n + 1)}</span><h3>${it.name}</h3><p>${it.age} · ${GRADE_RANGE}</p><span class="igc__go">Explore course ${arrow}</span></div>
     </a>`; }).join('')}</div></div>
   </section>
-  ${trialStrip()}
   ${ctaBand('Not sure which instrument?', 'Book a free trial class and we’ll help you pick the right course.')}`;
 }
 
@@ -3128,7 +3111,6 @@ function instrumentRender(slug) {
   const it = INSTR[slug]; const rel = it.related.map(s => INSTR[s]);
   const hasDetails = !it.pending;
   const sylBtn = it.syllabus ? `<a class="btn btn--line" href="${it.syllabus}" target="_blank" rel="noopener"><span class="btn__t">Download Full Syllabus</span>${arrow}</a>` : '';
-  const trial = it.kind === 'piano' ? '/piano-trial' : (it.slug === 'ukulele' ? '/ukulele-trial' : (it.kind === 'guitar' ? '/guitar-trial' : '/book-trial'));
   return `
   <header class="ihero ihero--${it.theme}">
     ${DECO[slug] ? DECO[slug]() : ''}
@@ -3168,7 +3150,7 @@ function instrumentRender(slug) {
   ${pricingBlock(it.pricing)}
   <section class="id-rel" aria-labelledby="rel-h"><div class="wrap"><h2 class="h-md" id="rel-h" data-split>Related instruments</h2>
     <div class="id-rel__g">${rel.map(r => `<a class="id-r" href="/instruments/${r.slug}" data-cursor="Explore"><div class="id-r__i">${img(r.img, { pos: r.pos, alt: r.name, ws: [480, 800], sizes: '30vw' })}</div><div><b>${r.name}</b><span>${r.age}</span></div>${arrow}</a>`).join('')}</div>
-    <p class="id-rel__t">Looking for a free 1:1 trial? <a class="link-u" href="${trial}">Visit the ${trial === '/book-trial' ? 'booking' : 'trial'} page →</a></p></div></section>
+    <p class="id-rel__t">Looking for a free 1:1 trial? <a class="link-u" href="/book-trial">Visit the booking page →</a></p></div></section>
   <section class="cta-band cta-band--elite" aria-label="Book a trial class">
     <div class="cta-band__img" aria-hidden="true">${img('rockband', { alt: '', ws: [900, 1366], sizes: '60vw' })}</div>
     <div class="wrap cta-band__in"><p class="eyebrow">Join the elite community of 1000+ learners</p><h2 class="h-xl" data-split>Practice. Progress. <em>Performance.</em></h2><div class="cta-band__b">${btn('/book-trial', 'Book Trial Class')}</div></div>
@@ -3254,21 +3236,21 @@ const TRIALS = {
     desc: 'Learn guitar online with a Rockschool-trained teacher in live 1:1 Zoom classes. Start with a full 40-minute trial class, completely free.',
     h1: 'Online Guitar Classes in India <em>— Live 1:1 Lessons With a Free Trial</em>',
     lead: 'Learn guitar online with a Rockschool-trained teacher in live 1:1 Zoom classes. Start with a full 40-minute trial class, completely free — no payment details, no obligation. Fill the form and we’ll call you to schedule it.',
-    cta: 'Book My Free Trial Class', instrument: 'Guitar'
+    cta: 'Book My Free Trial Class', instrument: 'Guitar', thanks: '/guitar-thank-you'
   },
   ukulele: {
     path: '/ukulele-trial', theme: 'ukulele', key: 'ukeSmile', keyPos: '50% 30%', cutKey: 'ukeGirl', course: 'ukulele', title: 'Learn Ukulele for Beginners Online | Join Notation School\'s Live Classes',
     desc: 'Join India’s most trusted live online ukulele classes. Structured curriculum, verified tutors, Rockschool certified.',
-    h1: 'Join India’s Most Trusted Live Online <em>Ukulele Classes</em>', lead: 'Structured Curriculum • Verified Tutors • Rockschool Certified', cta: 'Book Trial Class', instrument: 'Ukulele'
+    h1: 'Join India’s Most Trusted Live Online <em>Ukulele Classes</em>', lead: 'Structured Curriculum • Verified Tutors • Rockschool Certified', cta: 'Book Trial Class', instrument: 'Ukulele', thanks: '/thank-you-uke'
   },
   piano: {
     path: '/piano-trial', theme: 'piano', key: 'grandWoman', keyPos: '40% 40%', cutKey: 'pianistNeon', course: 'piano', title: 'Book Piano Class Trial | Best Online Keyboard Classes',
     desc: 'Join India’s most trusted live online piano classes. Structured curriculum, verified tutors, Rockschool certified.',
-    h1: 'Join India’s Most Trusted Live Online <em>Piano Classes</em>', lead: 'Structured Curriculum • Verified Tutors • Rockschool Certified', cta: 'Book a Free Trial Class', instrument: 'Piano'
+    h1: 'Join India’s Most Trusted Live Online <em>Piano Classes</em>', lead: 'Structured Curriculum • Verified Tutors • Rockschool Certified', cta: 'Book a Free Trial Class', instrument: 'Piano', thanks: '/piano-thank-you'
   }
 };
 function quickForm(t, id = 'tq') {
-  return `<form class="qf" id="${id}" novalidate data-form="quick" data-instrument="${t.instrument}">
+  return `<form class="qf" id="${id}" novalidate data-form="quick" data-form-id="${t.path.slice(1)}-quick" data-thanks="${t.thanks}" data-instrument="${t.instrument}">
     <p class="qf__t">Book a free trial</p>
     <div class="fld"><label for="${id}-n">Name</label><input id="${id}-n" name="name" autocomplete="name" required placeholder="Your name"><small class="err" role="alert"></small></div>
     <div class="fld"><label for="${id}-w">WhatsApp number</label><input id="${id}-w" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+91 …"><small class="err" role="alert"></small></div>
@@ -3368,7 +3350,7 @@ function trialRender(k) {
     { q: 'What is the Rockschool (RSL) guitar exam?', a: 'Rockschool (RSL) is an internationally recognized music exam board with graded exams from Premier and Debut up to Grade 8. Exams are optional, and we prepare students who want to take them.' },
     { q: 'What is the fee for online guitar classes?', a: 'Plans start at ₹649 per class, from ₹2,596 a month, with 1 to 4 classes per week. An annual registration fee applies on the first payment.' }
   ] : GENERIC_FAQ;
-  const elite = `<section class="tr-elite" aria-label="Community"><div class="wrap"><p class="eyebrow">Join the elite community of 1000+ learners</p><h2 class="h-xl" data-split>${g ? 'Practice. Progress. <em>Performance.</em>' : 'Think Global, <em>Create Original</em>'}</h2><p class="lead">${g ? 'You’ve seen how we teach. Experience it yourself — book your free 1:1 trial class and we’ll call you today.' : ''}</p><div>${btn('#trial-form', g ? 'Book My Free Trial Class' : t.cta)}</div></div></section>`;
+  const elite = `<section class="tr-elite" aria-label="Community"><div class="wrap"><p class="eyebrow">Join the elite community of 1000+ learners</p><h2 class="h-xl" data-split>${g ? 'Practice. Progress. <em>Performance.</em>' : 'Learn music <em>the right way</em>'}</h2><p class="lead">${g ? 'You’ve seen how we teach. Experience it yourself — book your free 1:1 trial class and we’ll call you today.' : ''}</p><div>${btn('#trial-form', g ? 'Book My Free Trial Class' : t.cta)}</div></div></section>`;
   return hero + steps + struggle + work + focus + school + ben + voices + why + pricingBlock(t.course) + `<section class="tr-faq" aria-labelledby="tr-q"><div class="wrap tr-faq__g"><h2 class="h-lg" id="tr-q" data-split>${g ? 'Questions Parents and Students Always Ask' : 'FAQs'}</h2>${faqList(faq)}</div></section>` + elite;
 }
 function trialInit(root, path) {
@@ -3450,7 +3432,8 @@ function careersRender() {
       <button class="btn btn--gold" type="submit"><span class="btn__t">Submit application</span>${arrow}</button><p class="bf__s" role="status" aria-live="polite"></p>
     </form></div></section>`;
 }
-function thanksRender() {
+function thanksRender(key) {
+  const tf = key && TRIAL_FORMS[key];
   const lead = (() => { try { return JSON.parse(sessionStorage.getItem('ns_lead') || 'null'); } catch (e) { return null; } })();
   const preview = /[?&]preview/.test(location.search);
   const ok = lead && lead.status === 'received';
@@ -3459,9 +3442,19 @@ function thanksRender() {
     <p class="eyebrow" data-split>${ok || preview ? 'Request received' : 'Thank you'}</p>
     <h1 class="h-hero" data-split>${ok || preview ? 'Thank you<em>.</em> We’ve got your details' : 'Nothing has been <em>submitted</em> yet'}</h1>
     <p class="lead phero__lead">${ok || preview ? 'We try to call you the same day — before 8:30 PM (or next morning for late/Sunday entries). We’ll understand your goals and match you with the right teacher, then you attend your free trial at a slot that suits you. Then the decision is entirely yours.' : 'You’ve reached the confirmation page without booking a trial class. Fill the trial form and we’ll call you to schedule it.'}</p>
-    ${ok && lead.name ? `<p class="ty__n">Submitted for <b>${esc(lead.name)}</b></p>` : ''}
+    ${ok && lead.name ? `<p class="ty__n">Submitted for <b>${esc(lead.name)}</b>${tf ? ` · Free ${tf.instrument} trial class` : ''}</p>` : ''}
     <div class="ty__b">${ok || preview ? btn('/', 'Return to Home') + btn('/instruments', 'Explore Instruments', 'btn--line') : btn('/book-trial', 'Book Trial Class') + btn('/', 'Return to Home', 'btn--line')}</div>
   </div></header>`;
+}
+/* conversion event for analytics / ads — fires once per submission, on that form's own thank-you page */
+function thanksInit(key) {
+  try {
+    const lead = JSON.parse(sessionStorage.getItem('ns_lead') || 'null');
+    if (!lead || lead.status !== 'received' || lead.tracked) return;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'trial_form_submitted', formId: TRIAL_FORMS[key] ? TRIAL_FORMS[key].id : (lead.form || ''), instrument: TRIAL_FORMS[key] ? TRIAL_FORMS[key].instrument : '' });
+    lead.tracked = true; sessionStorage.setItem('ns_lead', JSON.stringify(lead));
+  } catch (e) { }
 }
 function notFoundRender() { return `<header class="lhero lhero--ty"><div class="wrap"><p class="eyebrow">404</p><h1 class="h-hero" data-split>This page <em>isn’t on the score</em></h1><p class="lead phero__lead">The page you’re looking for doesn’t exist. Try one of these instead.</p><div class="ty__b">${btn('/', 'Return to Home')}${btn('/instruments', 'Explore Instruments', 'btn--line')}</div></div></header>`; }
 
@@ -3639,37 +3632,33 @@ function toolPage(kind, o) {
   <section class="tool tool--embed" aria-label="${o.label}"><div class="wrap tool__e">
     <div class="tool__stage">
       <div class="tool__glow" aria-hidden="true"></div>
-      <div class="tool__frame tool__frame--${kind}">
-        <p class="tool__load" aria-hidden="true">Loading ${o.label.toLowerCase()}…</p>
-        <iframe src="${o.src}" title="${o.label}" allow="microphone; autoplay" loading="eager" referrerpolicy="no-referrer-when-downgrade" width="360" height="520"></iframe>
+      <div class="tool__soon tool__soon--${kind}" role="status">
+        <span class="tool__soonk">${o.label}</span>
+        <strong class="tool__soont">Coming <em>soon</em></strong>
+        <p>We’re getting this tool ready. Check back shortly.</p>
       </div>
     </div>
-    <ul class="tool__tips">${o.tips.map(t => `<li>${t}</li>`).join('')}</ul>
     <div class="tool__cta"><a class="btn btn--gold" href="/book-trial" data-link><span class="btn__t">Book Trial Class</span>${arrow}</a></div>
   </div></section>`;
 }
 
 function tunerRender() {
   return toolPage('tuner', {
-    title: 'Free Guitar <em>Tuner</em>',
-    lead: 'Tap the microphone, pluck a string and tune up. Choose your instrument and tuning, or tap a string to hear its reference note.',
-    label: 'Guitar Tuner',
-    src: 'https://guitarapp.com/tuner.html?embed=true&theme=light',
-    tips: ['Allow microphone access when your browser asks.', 'Pluck one string at a time and let it ring.', 'Tap a note at the bottom to hear its reference tone.']
+    title: 'Guitar <em>Tuner</em>',
+    lead: 'Our online guitar tuner is coming soon.',
+    label: 'Guitar Tuner'
   });
 }
-function tunerInit() { /* the widget runs inside its own frame */ }
+function tunerInit() { }
 
 function metronomeRender() {
   return toolPage('metronome', {
-    title: 'Free Online <em>Metronome</em>',
-    lead: 'Set the tempo, choose a time signature, switch the accent on or off, or tap your own tempo — then press play.',
-    label: 'Online Metronome',
-    src: 'https://guitarapp.com/metronome.html?embed=true',
-    tips: ['Use TAP to set the tempo by tapping along.', 'Pick a time signature and turn the accent on or off.', 'Start slowly, then raise the tempo by 4–6 BPM when it feels comfortable.']
+    title: 'Online <em>Metronome</em>',
+    lead: 'Our online metronome is coming soon.',
+    label: 'Online Metronome'
   });
 }
-function metronomeInit() { /* the widget runs inside its own frame */ }
+function metronomeInit() { }
 
 /* ==========================================================================
    FORMS — validation (client side) + isolated submission handlers
@@ -3684,11 +3673,11 @@ function field(label, name, type = 'text', o = {}) {
 }
 function select(label, name, opts, o = {}) {
   const id = `f-${name}-${++fid}`;
-  return `<div class="fld ${o.cls || ''}"><label for="${id}">${label}</label><select id="${id}" name="${name}" ${o.req === false ? '' : 'required'} ${o.dep ? `data-dep="${o.dep}"` : ''}><option value="">${o.ph || 'Select'}</option>${opts.map(x => `<option>${x}</option>`).join('')}</select><small class="err" role="alert"></small></div>`;
+  return `<div class="fld ${o.cls || ''}"><label for="${id}">${label}</label><select id="${id}" name="${name}" ${o.req === false ? '' : 'required'} ${o.dep ? `data-dep="${o.dep}"` : ''}><option value="">${o.ph || 'Select'}</option>${opts.map(x => `<option${o.value === x ? ' selected' : ''}>${x}</option>`).join('')}</select><small class="err" role="alert"></small></div>`;
 }
 function textarea(label, name, o = {}) {
   const id = `f-${name}-${++fid}`;
-  return `<div class="fld fld--wide"><label for="${id}">${label} <i>(optional)</i></label><textarea id="${id}" name="${name}" rows="3" ${o.ph ? `placeholder="${esc(o.ph)}"` : ''}></textarea><small class="err" role="alert"></small></div>`;
+  return `<div class="fld fld--wide"><label for="${id}">${label}${o.req === false ? ' <i>(optional)</i>' : ''}</label><textarea id="${id}" name="${name}" rows="3" ${o.req === false ? '' : 'required'} ${o.ph ? `placeholder="${esc(o.ph)}"` : ''}></textarea><small class="err" role="alert"></small></div>`;
 }
 
 const VALIDATORS = {
@@ -3710,23 +3699,23 @@ function validateField(el, form) {
   if (err) err.textContent = msg; return !msg;
 }
 function isMinor(form) {
-  const a = +(form.elements.age && form.elements.age.value); const g = form.elements.ageGroup && form.elements.ageGroup.value;
-  return (a && a < 18) || g === 'Kids' || g === 'Teenagers';
+  const a = +(form.elements.age && form.elements.age.value);
+  return !!(a && a < 18);
 }
-function validateForm(form) {
+function validateForm(form, scope = form) {
   let first = null;
-  $$('input,select,textarea', form).forEach(el => { if (el.type === 'hidden' || el.type === 'checkbox' || el.disabled) return; if (!validateField(el, form) && !first) first = el; });
+  $$('input,select,textarea', scope).forEach(el => { if (el.type === 'hidden' || el.type === 'checkbox' || el.disabled) return; if (!validateField(el, form) && !first) first = el; });
   if (first) first.focus({ preventScroll: false });
   return !first;
 }
-function serialize(form) { const o = {}; new FormData(form).forEach((v, k) => { o[k] = v; }); return o; }
+function serialize(form) { const o = {}; new FormData(form).forEach((v, k) => { o[k] = v; }); if (form.dataset.formId) o.formId = form.dataset.formId; return o; }
 
 /* ---- submission (isolated; swap the endpoint, nothing else changes) ---- */
 async function submitLead(payload, kind = 'lead') {
   const url = kind === 'career' ? CONFIG.CAREER_ENDPOINT : CONFIG.LEAD_ENDPOINT;
   if (!url) return { ok: false, reason: 'no-endpoint' };
   try {
-    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...payload, source: location.href, submittedAt: new Date().toISOString() }) });
+    const r = await fetch(url, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...payload, source: location.href, submittedAt: new Date().toISOString() }) });
     return { ok: r.ok, status: r.status, reason: r.ok ? '' : 'server' };
   } catch (e) { return { ok: false, reason: 'network' }; }
 }
@@ -3740,7 +3729,44 @@ function captureUtm() {
 }
 const utmData = () => Object.fromEntries(['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'].map(k => [k, sessionStorage.getItem('ns_' + k) || '']).filter(([, v]) => v));
 
+/* ---- multi-step forms: validate one step at a time and capture progress on the way ---- */
+function initSteps(form, kind) {
+  const steps = $$('.bf__step', form), prog = $$('.bf__prog li', form), status = $('.bf__s', form);
+  const back = $('[data-back]', form), nextBtn = $('[data-next]', form), submit = $('button[type=submit]', form);
+  const last = steps.length - 1; let cur = 0;
+  form.dataset.leadId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const api = {
+    isLast: () => cur === last,
+    goTo(i, focus = true) {
+      cur = clamp(i, 0, last);
+      steps.forEach((st, k) => { st.hidden = k !== cur; st.classList.toggle('is-on', k === cur); });
+      prog.forEach((li, k) => { li.classList.toggle('is-on', k === cur); li.classList.toggle('is-done', k < cur); li.setAttribute('aria-current', k === cur ? 'step' : 'false'); });
+      back.hidden = cur === 0; nextBtn.hidden = cur === last; submit.hidden = cur !== last;
+      status.textContent = ''; status.className = status.className.replace(/\s*is-\w+/g, '');
+      if (focus) {
+        const y = form.getBoundingClientRect().top + scrollY - 120;
+        if (form.getBoundingClientRect().top < 80) { App.lenis ? App.lenis.scrollTo(y, { duration: 0.8 }) : scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' }); }
+        const f = $('input:not([disabled]),select:not([disabled]),textarea', steps[cur]); if (f) f.focus({ preventScroll: true });
+      }
+    },
+    next() {
+      if (!validateForm(form, steps[cur])) { status.textContent = 'Please correct the highlighted fields.'; status.classList.add('is-err'); return; }
+      /* progressive capture: send what we have so far (no UI; a failure never blocks the user) */
+      const same = $('#c-same', form); if (same && same.checked) form.elements.phone.value = form.elements.whatsapp.value;
+      const data = { ...serialize(form), ...utmData(), leadId: form.dataset.leadId, status: 'partial', stepCompleted: cur + 1, totalSteps: steps.length };
+      if (!data.phone && data.whatsapp) data.phone = data.whatsapp;
+      submitLead(data, kind);
+      api.goTo(cur + 1);
+    }
+  };
+  nextBtn.addEventListener('click', api.next);
+  back.addEventListener('click', () => api.goTo(cur - 1));
+  api.goTo(0, false);
+  return api;
+}
+
 function initForms(root) {
+  initLocation(root);
   $$('form[data-form]', root).forEach(form => {
     const kind = form.dataset.form === 'career' ? 'career' : 'lead';
     const status = $('.qf__s, .bf__s', form); const submit = $('button[type=submit]', form);
@@ -3748,22 +3774,37 @@ function initForms(root) {
       el.addEventListener('blur', () => { if (el.value || el.closest('.bad')) validateField(el, form); });
       el.addEventListener('input', () => { if (el.closest('.bad')) validateField(el, form); });
     });
-    /* guardian fields react to age */
-    const reDep = () => $$('[data-dep]', form).forEach(el => { const need = isMinor(form); el.required = need; const l = $('label', el.closest('.fld')); if (l) l.classList.toggle('req', need); if (!need) { el.closest('.fld').classList.remove('bad'); $('.err', el.closest('.fld')).textContent = ''; } });
-    ['age', 'ageGroup'].forEach(n => form.elements[n] && form.elements[n].addEventListener('input', reDep)); if ($$('[data-dep]', form).length) reDep();
+    /* guardian fields only appear (and are only sent / validated) when the typed age is under 18 */
+    const reDep = () => {
+      const minor = isMinor(form);
+      $$('[data-dep]', form).forEach(el => {
+        const f = el.closest('.fld'); el.required = minor; el.disabled = !minor; f.hidden = !minor;
+        const l = $('label', f); if (l) l.classList.toggle('req', minor);
+        if (!minor) { f.classList.remove('bad'); $('.err', f).textContent = ''; }
+      });
+      $$('[data-minor-only]', form).forEach(n => { n.hidden = !minor; });
+    };
+    ['age'].forEach(n => form.elements[n] && form.elements[n].addEventListener('input', reDep)); if ($$('[data-dep]', form).length) reDep();
+    const stepper = $('.bf__step', form) ? initSteps(form, kind) : null;
     const same = $('#c-same', form); if (same) same.addEventListener('change', () => { const ph = form.elements.phone, wa = form.elements.whatsapp; ph.disabled = same.checked; if (same.checked) { ph.value = wa.value; ph.closest('.fld').classList.remove('bad'); $('.err', ph.closest('.fld')).textContent = ''; } });
     form.addEventListener('submit', async e => {
       e.preventDefault(); if (form.dataset.busy) return;
+      if (stepper && !stepper.isLast()) { stepper.next(); return; }   /* Enter key on an early step = Continue */
       if (same && same.checked) form.elements.phone.value = form.elements.whatsapp.value;
-      if (!validateForm(form)) { status.textContent = 'Please correct the highlighted fields.'; status.className = status.className.replace(/\s*is-\w+/g, '') + ' is-err'; return; }
+      if (!validateForm(form)) {
+        const bad = $('.fld.bad :is(input,select,textarea)', form);
+        if (stepper && bad) { stepper.goTo(+bad.closest('.bf__step').dataset.step, false); bad.focus(); }
+        status.textContent = 'Please correct the highlighted fields.'; status.className = status.className.replace(/\s*is-\w+/g, '') + ' is-err'; return;
+      }
       const data = { ...serialize(form), ...utmData() };
+      if (form.dataset.leadId) { data.leadId = form.dataset.leadId; data.status = 'complete'; }
       if (!data.phone && data.whatsapp) data.phone = data.whatsapp;
       form.dataset.busy = '1'; submit.disabled = true; submit.classList.add('busy'); status.className = status.className.replace(/\s*is-\w+/g, ''); status.textContent = 'Sending…';
       const res = await submitLead(data, kind);
       delete form.dataset.busy; submit.disabled = false; submit.classList.remove('busy');
       if (res.ok) {
-        try { sessionStorage.setItem('ns_lead', JSON.stringify({ status: 'received', name: data.firstName || data.name || data.fullName || '', kind, t: Date.now() })); } catch (er) { }
-        navigate(kind === 'career' ? '/thank-you' : '/thank-you'); return;
+        try { sessionStorage.setItem('ns_lead', JSON.stringify({ status: 'received', name: data.firstName || data.name || data.fullName || '', kind, form: form.dataset.formId || '', t: Date.now() })); } catch (er) { }
+        navigate(form.dataset.thanks || '/thank-you'); return;
       }
       status.classList.add('is-err');
       if (res.reason === 'no-endpoint') {
@@ -3775,10 +3816,105 @@ function initForms(root) {
   });
 }
 
-/* ---------------- /book-trial ---------------- */
-function bookRender() {
-  const instr = INSTRUMENTS.map(i => i.name);
-  return `<header class="lhero lhero--book"><div class="wrap"><p class="eyebrow" data-split>Trial form</p><h1 class="h-hero" data-split>Book a <em>Free</em> Trial Class</h1><p class="lead phero__lead">Fill this form with accurate details to Book a FREE Trial Class with Us.</p></div></header>
+/* ---------------- location suggestions (free, no API key) ----------------
+   Suggests "City, State, Country" while the learner types, using the Photon geocoder.
+   Browser-autofilled values are left alone, and if the lookup fails the field is just a normal text box. */
+function initLocation(root) {
+  $$('.fld--loc', root).forEach(f => {
+    const inp = $('input', f); if (!inp || inp.dataset.loc) return; inp.dataset.loc = '1';
+    const list = document.createElement('ul'); list.className = 'loc'; list.id = 'loc-' + (++fid); list.setAttribute('role', 'listbox'); list.hidden = true; f.appendChild(list);
+    inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-autocomplete', 'list'); inp.setAttribute('aria-expanded', 'false'); inp.setAttribute('aria-controls', list.id);
+    let items = [], idx = -1, timer = 0, ctl = null;
+    const close = () => { list.hidden = true; idx = -1; inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant'); };
+    const mark = () => { $$('li', list).forEach((li, i) => li.setAttribute('aria-selected', i === idx)); if (idx >= 0) { inp.setAttribute('aria-activedescendant', list.id + '-' + idx); const li = $$('li', list)[idx]; if (li) li.scrollIntoView({ block: 'nearest' }); } else inp.removeAttribute('aria-activedescendant'); };
+    const render = () => { list.innerHTML = items.map((t, i) => `<li role="option" id="${list.id}-${i}" data-i="${i}" aria-selected="false">${esc(t)}</li>`).join(''); list.hidden = !items.length; inp.setAttribute('aria-expanded', String(!!items.length)); idx = -1; };
+    const pick = i => { if (!items[i]) return; inp.value = items[i]; close(); inp.dispatchEvent(new Event('input', { bubbles: true })); };
+    const search = async q => {
+      if (ctl) ctl.abort(); ctl = new AbortController();
+      try {
+        const r = await fetch('https://photon.komoot.io/api/?lang=en&limit=10&layer=city&layer=locality&q=' + encodeURIComponent(q), { signal: ctl.signal });
+        if (!r.ok) return; const d = await r.json(); const seen = new Set();
+        items = (d.features || []).map(x => x.properties || {}).map(p => [p.name, p.state, p.country].filter((v, i, a) => v && a.indexOf(v) === i).join(', ')).filter(t => t && !seen.has(t) && seen.add(t)).slice(0, 6);
+        if (document.activeElement === inp) render();
+      } catch (e) { /* offline or blocked: plain text field */ }
+    };
+    inp.addEventListener('input', e => {
+      if (!e.inputType || !/^(insert|delete)/.test(e.inputType)) return;   /* typed, not picked or autofilled */
+      clearTimeout(timer); const q = inp.value.trim();
+      if (q.length < 3) { items = []; close(); return; }
+      timer = setTimeout(() => search(q), 280);
+    });
+    inp.addEventListener('keydown', e => {
+      if (list.hidden) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); idx = (idx + 1) % items.length; mark(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); idx = (idx - 1 + items.length) % items.length; mark(); }
+      else if (e.key === 'Enter' && idx >= 0) { e.preventDefault(); pick(idx); }
+      else if (e.key === 'Escape') close();
+    });
+    inp.addEventListener('blur', () => setTimeout(close, 120));
+    list.addEventListener('mousedown', e => { const li = e.target.closest('li'); if (li) { e.preventDefault(); pick(+li.dataset.i); } });
+  });
+}
+
+/* ---------------- trial & booking forms ---------------- */
+/* Option lists are copied from the client's live forms on notationschool.com */
+const AGE_GROUPS = ['School Student', 'College Student', 'Working Professional', 'House Wife', 'Retired'];
+const GENDERS = ['Male', 'Female', 'Others', 'Rather Not Say'];
+const REASONS = ['Convenience', 'No Local Option', 'Busy Schedule', 'Privacy', 'Commute'];
+const DEVICES = ['Macbook / I Mac', 'I Phone / I Pad', 'Android Phone/ Android Tablet/ Chromebook', 'Windows Laptop / PC'];
+const INTERNET = ['Mobile 4G', 'Mobile 5G', 'Wifi Dongle', 'Wifi', 'Broadband'];
+const HAS_INSTRUMENT = ['Yes', 'Needs Assistance in Purchase'];
+/* Each public form has its own URL, its own fields and its own thank-you page (so every one can be tracked separately). */
+const TRIAL_FORMS = {
+  guitar: { id: 'guitar-trial-form', path: '/guitar-trial-form', thanks: '/guitar-thank-you', instrument: 'Guitar', long: true, opts: ['Acoustic Guitar', 'Electric Guitar', 'Classical Guitar', 'Not Sure'], deviceLabel: 'Select Device for attending the trial class', title: 'Guitar Trial Form | Notation School' },
+  guitarFb: { id: 'guitar-trial-form-fb', path: '/guitar-trial-form-fb', thanks: '/guitar-thank-you-fb', instrument: 'Guitar', long: false, opts: ['Acoustic Guitar', 'Electric Guitar', 'Classical Guitar', 'Not Sure'], deviceLabel: 'Select Device for attending classes', title: 'Guitar Trial Form | Notation School' },
+  ukulele: { id: 'ukulele-trial-form', path: '/ukulele-trial-form', thanks: '/thank-you-uke', instrument: 'Ukulele', long: true, opts: ['Ukulele', 'Guitarlele', 'Guitar', 'Not Sure'], deviceLabel: 'Select Device to attend the classes', title: 'Ukulele Trial Form | Notation School' },
+  piano: { id: 'piano-trial-form', path: '/piano-trial-form', thanks: '/piano-thank-you', instrument: 'Piano', long: false, opts: ['Keyboard', 'Digital Piano', 'Grand Piano', 'Not Sure'], deviceLabel: 'Select Device for attending the classes', title: 'Piano Trial Form | Notation School' }
+};
+function formPage(cfg) {
+  const inst = cfg.instrument ? cfg.instrument.toLowerCase() : 'music';
+  const instSel = select('Select Instrument', 'instrument', cfg.opts);
+  const device = select(cfg.deviceLabel || 'Select Device to attend the classes', 'device', DEVICES);
+  const note = textarea(`Brief note about your expectations from our ${cfg.instrument ? 'Online ' + cfg.instrument + ' ' : ''}Classes`, 'note', { ph: 'Goals, experience, preferred timings…' });
+  const loc = field('City / Country', 'location', 'text', { ph: 'e.g., Lucknow, India', ac: 'address-level2', cls: 'fld--loc' });
+  const steps = cfg.long ? [
+    { name: 'Learner', legend: 'Learner’s details', html: `
+        ${field('First Name', 'firstName', 'text', { ph: 'e.g., John', ac: 'given-name' })}
+        ${field('Last Name', 'lastName', 'text', { ph: 'e.g., Simmons', ac: 'family-name' })}
+        ${select('Gender', 'gender', GENDERS)}
+        ${loc}
+        ${field('Enter Age', 'age', 'number', { ph: 'Age', min: 3, max: 99 })}
+        ${select('Select Age Group', 'ageGroup', AGE_GROUPS)}` },
+    { name: 'Contact', legend: 'Contact details', html: `
+        <p class="bf__gnote fld--wide" data-minor-only hidden>The learner is under 18, so please add a parent / guardian’s details. We’ll call the number below.</p>
+        ${field('Guardian Name', 'guardianName', 'text', { ph: 'Parent / guardian name', dep: 'minor', cls: 'fld--dep' })}
+        ${field('Relation With Learner', 'relation', 'text', { ph: 'e.g., Father, Mother', dep: 'minor', cls: 'fld--dep' })}
+        ${field('Phone', 'phone', 'tel', { ph: 'e.g., +91 98765 43210', ac: 'tel' })}
+        ${field('WhatsApp Number', 'whatsapp', 'tel', { ph: 'WhatsApp number', ac: 'tel' })}
+        ${field('Email', 'email', 'email', { ph: 'e.g., name@email.com', ac: 'email', cls: 'fld--wide' })}` },
+    { name: 'Preferences', legend: 'Class preferences', html: `
+        ${select('Reason for Online Classes', 'reason', REASONS)}
+        ${instSel}
+        ${select('Do you have the Instrument?', 'hasInstrument', HAS_INSTRUMENT)}
+        ${device}
+        ${select('What Internet Connection will you be using?', 'internet', INTERNET, { cls: 'fld--wide' })}
+        ${note}` }
+  ] : [
+    { name: 'About you', legend: 'Your details', html: `
+        ${field('Full Name', 'fullName', 'text', { ph: 'Your full name', ac: 'name', cls: 'fld--wide' })}
+        ${field('Enter Age', 'age', 'number', { ph: 'Age', min: 3, max: 99 })}
+        ${field('Phone', 'phone', 'tel', { ph: 'e.g., +91 98765 43210', ac: 'tel' })}
+        ${field('WhatsApp Number', 'whatsapp', 'tel', { ph: 'WhatsApp number', ac: 'tel' })}` },
+    { name: 'Class details', legend: 'Class details', html: `
+        ${loc}
+        ${field('Email', 'email', 'email', { ph: 'e.g., name@email.com', ac: 'email' })}
+        ${instSel}
+        ${device}
+        ${note}` }
+  ];
+  const prog = steps.map((st, i) => `<li${i ? '' : ' class="is-on" aria-current="step"'}><b>${pad2(i + 1)}</b><span>${st.name}</span></li>`).join('');
+  const body = steps.map((st, i) => `<fieldset class="bf__step${i ? '' : ' is-on'}" data-step="${i}"${i ? ' hidden' : ''}><legend>${st.legend}</legend><div class="bf__g">${st.html}</div></fieldset>`).join('');
+  return `<header class="lhero lhero--book"><div class="wrap"><p class="eyebrow" data-split>Trial form</p><h1 class="h-hero" data-split>${cfg.h || 'Book a <em>Free</em> Trial Class'}</h1><p class="lead phero__lead">Fill this form with accurate details to Book a FREE ${cfg.instrument ? cfg.instrument + ' ' : ''}Trial Class with Us.</p></div></header>
   <section class="book"><div class="wrap book__g">
     <aside class="book__aside"><div class="book__sticky">
       <h2 class="h-md">What happens next</h2>
@@ -3786,36 +3922,21 @@ function bookRender() {
       <p class="book__n">No payment details. No obligation.</p>
       <div class="book__c"><a href="tel:${CONFIG.PHONE}">${CONFIG.PHONE}</a><a href="mailto:${CONFIG.EMAIL}">${CONFIG.EMAIL}</a><span>${CONFIG.ADDRESS}</span></div>
     </div></aside>
-    <form class="bf" id="book-form" novalidate data-form="lead" aria-label="Book a free trial class">
-      <fieldset><legend>Learner’s details</legend><div class="bf__g">
-        ${field('First Name', 'firstName', 'text', { ph: 'e.g., John', ac: 'given-name' })}
-        ${field('Last Name', 'lastName', 'text', { ph: 'e.g., Simmons', ac: 'family-name' })}
-        ${select('Gender', 'gender', ['Male', 'Female', 'Other'])}
-        ${field('City / Country', 'location', 'text', { ph: 'e.g., Lucknow, India', ac: 'address-level2' })}
-        ${field('Enter Age', 'age', 'number', { ph: 'Age', min: 3, max: 99 })}
-        ${select('Select Age Group', 'ageGroup', ['Kids', 'Teenagers', 'Adults'])}
-      </div></fieldset>
-      <fieldset><legend>Guardian &amp; contact <small>Guardian details are required for learners under 18</small></legend><div class="bf__g">
-        ${field('Guardian Name', 'guardianName', 'text', { ph: 'Parent / guardian name', dep: 'minor', req: false })}
-        ${select('Relation With Learner', 'relation', ['Self', 'Father', 'Mother', 'Guardian', 'Other'], { dep: 'minor', req: false })}
-        ${field('Phone', 'phone', 'tel', { ph: 'e.g., +91 98765 43210', ac: 'tel' })}
-        ${field('WhatsApp Number', 'whatsapp', 'tel', { ph: 'WhatsApp number', ac: 'tel' })}
-        ${field('Email', 'email', 'email', { ph: 'e.g., name@email.com', ac: 'email', cls: 'fld--wide' })}
-      </div></fieldset>
-      <fieldset><legend>Class preferences</legend><div class="bf__g">
-        ${select('Reason for Online Classes', 'reason', ['Hobby', 'Extra skill set', 'Meditation', 'Career in music', 'International certificate', 'UCAS points / university admission', 'Become a music teacher'])}
-        ${select('Select Instrument', 'instrument', instr)}
-        ${select('Do you have the Instrument?', 'hasInstrument', ['Yes', 'No — I need guidance on buying one'])}
-        ${select('Select Device to attend the classes', 'device', ['Laptop', 'Computer', 'Tablet', 'Mobile'])}
-        ${select('What Internet Connection will you be using?', 'internet', ['Wi-Fi / Broadband', 'Mobile data'], { cls: 'fld--wide' })}
-        ${textarea('Anything else we should know?', 'note', { ph: 'Goals, experience, preferred timings…' })}
-      </div></fieldset>
-      <button class="btn btn--gold btn--lg" type="submit"><span class="btn__t">Book My Free Trial Class</span>${arrow}</button>
+    <form class="bf" id="${cfg.id}" novalidate data-form="lead" data-form-id="${cfg.id}" data-thanks="${cfg.thanks}" aria-label="Book a free ${inst} trial class">
+      <ol class="bf__prog" style="--n:${steps.length}" aria-label="Form progress">${prog}</ol>
+      ${body}
+      <div class="bf__nav">
+        <button class="btn btn--line" type="button" data-back hidden><span class="btn__t">Back</span></button>
+        <button class="btn btn--gold btn--lg" type="button" data-next><span class="btn__t">Continue</span>${arrow}</button>
+        <button class="btn btn--gold btn--lg" type="submit" hidden><span class="btn__t">Book My Free Trial Class</span>${arrow}</button>
+      </div>
       <p class="bf__s" role="status" aria-live="polite"></p>
+      <p class="bf__sv">Your answers are saved as you complete each step, so our team can follow up even if you don’t finish.</p>
     </form>
-  </div></section>
-  ${trialStrip('Prefer a <em>course</em> page?', 'Each course has its own trial page with the curriculum, comparison and FAQs — open the one that fits and book from there.')}`;
+  </div></section>`;
 }
+/* general booking page: every instrument, long form */
+const bookRender = () => formPage({ id: 'book-trial', thanks: '/thank-you', instrument: '', long: true, opts: ['Acoustic Guitar', 'Electric Guitar', 'Classical Guitar', 'Keyboard', 'Popular Piano', 'Classical Piano', 'Ukulele'] });
 
 /* ==========================================================================
    ROUTE TABLE + BOOT
@@ -3828,12 +3949,20 @@ function bookRender() {
   R('/how-we-work', 'How Online Music Learning Works | Notation School', 'Live 1-on-1 piano and guitar classes on Zoom, following the Rockschool curriculum. Structured, personalized and result-oriented.', howRender, howInit);
   R('/instruments', 'Our Online Music Courses | Guitar, Piano & Keys', 'Online guitar, piano and keys classes taught live, one-on-one, by Rockschool-trained teachers.', instrumentsRender, root => initPricingless(root));
   INSTRUMENTS.forEach(it => R('/instruments/' + it.slug, it.title, `${it.name} online lessons — live 1:1 classes, Rockschool curriculum from ${GRADE_RANGE}.`, () => instrumentRender(it.slug), instrumentInit));
-  Object.keys(TRIALS).forEach(k => { const t = TRIALS[k]; R(t.path, t.title, t.desc, () => trialRender(k), trialInit); });
+  /* Trial landing pages are not public: no site links point to them and search engines are told not to index them. */
+  Object.keys(TRIALS).forEach(k => { const t = TRIALS[k]; R(t.path, t.title, t.desc, () => trialRender(k), trialInit); ROUTES[t.path].noindex = true; });
   R('/blog', 'SoundBoard Blog | Notation School', 'Exercises, scores, how-to guides, and song lessons for every player — the Notation School blog.', blogRender, blogInit);
-  R('/tuner', 'Free Online Guitar Tuner | Notation School', 'A free online guitar tuner with microphone pitch detection and reference notes.', tunerRender, tunerInit);
-  R('/metronome', 'Free Online Metronome | Notation School', 'A free online metronome with tempo, time signature, accent and tap tempo.', metronomeRender, metronomeInit);
+  R('/tuner', 'Guitar Tuner – Coming Soon | Notation School', 'Our online guitar tuner is coming soon.', tunerRender, tunerInit);
+  R('/metronome', 'Online Metronome – Coming Soon | Notation School', 'Our online metronome is coming soon.', metronomeRender, metronomeInit);
   R('/book-trial', 'Book a Free Trial Class | Notation School', 'Fill this form with accurate details to book a free trial class with Notation School.', bookRender, root => initForms(root));
-  R('/thank-you', 'Thank You | Notation School', 'Thank you for contacting Notation School.', thanksRender, none);
+  R('/thank-you', 'Thank You | Notation School', 'Thank you for contacting Notation School.', () => thanksRender(), none);
+  /* four public trial forms, each with its own thank-you page so every form can be tracked separately */
+  Object.keys(TRIAL_FORMS).forEach(k => {
+    const f = TRIAL_FORMS[k];
+    R(f.path, f.title, `Fill this form with accurate details to book a free ${f.instrument.toLowerCase()} trial class with Notation School.`, () => formPage({ ...f, h: `Book a <em>Free</em> ${f.instrument} Trial Class` }), root => initForms(root));
+    R(f.thanks, `Thank You – ${f.instrument} Trial | Notation School`, 'Thank you for contacting Notation School.', () => thanksRender(k), () => thanksInit(k));
+    ROUTES[f.path].noindex = true; ROUTES[f.thanks].noindex = true;
+  });
   R('/careers', 'Careers | Apply for Piano & Guitar Teacher Job at Notation School', 'Apply for a piano or guitar teacher job at Notation School.', careersRender, root => initForms(root));
   R('/policies', 'Policies and Procedures | Notation School', 'Policies and procedures for learners at Notation School.', policiesRender, none);
   R('/privacy-policy', 'Privacy Policy | Notation School', 'The Notation School privacy policy.', () => legalRender('privacy', 'Privacy <em>Policy</em>', 'Legal'), none);
@@ -3849,7 +3978,7 @@ function bookRender() {
         <div class="ftr__b"><a href="/" aria-label="Notation School — Home">${logo(54)}</a><p>Live 1:1 online guitar, piano and ukulele classes for kids, teens and adults.</p>
           <div class="ftr__so"><a href="${CONFIG.SOCIAL.youtube}" target="_blank" rel="noopener">YouTube</a><a href="${CONFIG.SOCIAL.instagram}" target="_blank" rel="noopener">Instagram</a><a href="${CONFIG.SOCIAL.facebook}" target="_blank" rel="noopener">Facebook</a></div></div>
         <nav aria-label="Information"><h2>Information</h2><ul>${[['About Notation School', '/about'], ['How It Works', '/how-we-work'], ['Blog', '/blog'], ['Careers', '/careers'], ['Policies & Procedures', '/policies'], ['Terms & Conditions', '/terms'], ['Privacy Policy', '/privacy-policy']].map(l => `<li><a href="${l[1]}">${l[0].replace('&', '&amp;')}</a></li>`).join('')}</ul></nav>
-        <nav aria-label="Instruments"><h2>Instruments</h2><ul>${inst.map(s => `<li><a href="/instruments/${s}">${INSTR[s].name}</a></li>`).join('')}</ul><h2 class="ftr__h2b">Free Trial Classes</h2><ul><li><a href="/guitar-trial">Guitar Trial</a></li><li><a href="/piano-trial">Piano Trial</a></li><li><a href="/ukulele-trial">Ukulele Trial</a></li></ul></nav>
+        <nav aria-label="Instruments"><h2>Instruments</h2><ul>${inst.map(s => `<li><a href="/instruments/${s}">${INSTR[s].name}</a></li>`).join('')}</ul></nav>
         <div class="ftr__c"><h2>Contact</h2><a href="tel:${CONFIG.PHONE}">${CONFIG.PHONE}</a><a href="mailto:${CONFIG.EMAIL}">${CONFIG.EMAIL}</a><span>${CONFIG.ADDRESS}</span>
           <ul style="margin-top:18px"><li><a href="/tuner">Tuner</a></li><li><a href="/metronome">Metronome</a></li><li><a href="${CONFIG.PORTAL_URL}" rel="noopener">Student Login</a></li><li><a href="/book-trial">Book a Trial</a></li></ul></div>
       </div>
